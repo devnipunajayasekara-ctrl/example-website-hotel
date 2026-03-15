@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
+/*
+ * ============================================
+ * BRAND GUIDELINES - SINGLE SOURCE OF TRUTH
+ * ============================================
+ * To customize this site for a new client:
+ * 1. Change the hex values in @theme below
+ *    (these power Tailwind utility classes like
+ *     bg-brand-primary, text-brand-charcoal, etc.)
+ * 2. Change the matching values in :root below
+ *    (these power inline style CSS variables)
+ * ============================================
+ */
+
+@theme {
+  /* Brand Colors (used by Tailwind utilities) */
+  --color-brand-primary: #a68a68;
+  --color-brand-bg: #ffffff;
+  --color-brand-bg-soft: #e0ddd5;
+  --color-brand-dark: #1c1916;
+  --color-brand-charcoal: #2C2C2C;
+
+  /* Brand Fonts */
+  --font-display: "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* CSS Variables (used by inline styles) */
+  --brand-primary: #a68a68;
+  --brand-bg: #ffffff;
+  --brand-bg-soft: #e0ddd5;
+  --brand-dark: #1c1916;
+  --brand-charcoal: #2C2C2C;
+  --brand-font-heading: "Playfair Display", serif;
+  --brand-font-body: "Inter", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base body styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-bg);
+  color: var(--brand-charcoal);
+  font-family: var(--brand-font-body);
+}
+
+@utility hide-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
